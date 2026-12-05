@@ -1,0 +1,93 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="CheltuieliZilniceDataSet" targetNamespace="http://tempuri.org/CheltuieliZilniceDataSet.xsd" xmlns:mstns="http://tempuri.org/CheltuieliZilniceDataSet.xsd" xmlns="http://tempuri.org/CheltuieliZilniceDataSet.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections>
+          <Connection AppSettingsObjectName="Settings" AppSettingsPropertyName="CheltuieliZilniceConnectionString" ConnectionStringObject="" IsAppSettingsProperty="true" Modifier="Assembly" Name="CheltuieliZilniceConnectionString (Settings)" PropertyReference="ApplicationSettings.CheltuieliZilnice.Properties.Settings.GlobalReference.Default.CheltuieliZilniceConnectionString" Provider="System.Data.OleDb" />
+        </Connections>
+        <Tables>
+          <TableAdapter BaseClass="System.ComponentModel.Component" DataAccessorModifier="AutoLayout, AnsiClass, Class, Public" DataAccessorName="CategorieTableAdapter" GeneratorDataComponentClassName="CategorieTableAdapter" Name="Categorie" UserDataComponentName="CategorieTableAdapter">
+            <MainSource>
+              <DbSource ConnectionRef="CheltuieliZilniceConnectionString (Settings)" DbObjectName="Categorie" DbObjectType="Table" FillMethodModifier="Public" FillMethodName="Fill" GenerateMethods="Both" GenerateShortCommands="true" GeneratorGetMethodName="GetData" GeneratorSourceName="Fill" GetMethodModifier="Public" GetMethodName="GetData" QueryType="Rowset" ScalarCallRetval="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="true" UserGetMethodName="GetData" UserSourceName="Fill">
+                <SelectCommand>
+                  <DbCommand CommandType="Text" ModifiedByUser="false">
+                    <CommandText>SELECT IdCategorie, DenumireCategorie FROM Categorie</CommandText>
+                    <Parameters />
+                  </DbCommand>
+                </SelectCommand>
+              </DbSource>
+            </MainSource>
+            <Mappings />
+            <Sources />
+          </TableAdapter>
+          <TableAdapter BaseClass="System.ComponentModel.Component" DataAccessorModifier="AutoLayout, AnsiClass, Class, Public" DataAccessorName="CheltuieliTableAdapter" GeneratorDataComponentClassName="CheltuieliTableAdapter" Name="Cheltuieli" UserDataComponentName="CheltuieliTableAdapter">
+            <MainSource>
+              <DbSource ConnectionRef="CheltuieliZilniceConnectionString (Settings)" DbObjectName="Cheltuieli" DbObjectType="Table" FillMethodModifier="Public" FillMethodName="Fill" GenerateMethods="Both" GenerateShortCommands="true" GeneratorGetMethodName="GetData" GeneratorSourceName="Fill" GetMethodModifier="Public" GetMethodName="GetData" QueryType="Rowset" ScalarCallRetval="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="true" UserGetMethodName="GetData" UserSourceName="Fill">
+                <SelectCommand>
+                  <DbCommand CommandType="Text" ModifiedByUser="false">
+                    <CommandText>SELECT IdCheltuiala, Data FROM Cheltuieli</CommandText>
+                    <Parameters />
+                  </DbCommand>
+                </SelectCommand>
+              </DbSource>
+            </MainSource>
+            <Mappings />
+            <Sources />
+          </TableAdapter>
+          <TableAdapter BaseClass="System.ComponentModel.Component" DataAccessorModifier="AutoLayout, AnsiClass, Class, Public" DataAccessorName="CheltuieliContinutTableAdapter" GeneratorDataComponentClassName="CheltuieliContinutTableAdapter" Name="CheltuieliContinut" UserDataComponentName="CheltuieliContinutTableAdapter">
+            <MainSource>
+              <DbSource ConnectionRef="CheltuieliZilniceConnectionString (Settings)" DbObjectName="CheltuieliContinut" DbObjectType="Table" FillMethodModifier="Public" FillMethodName="Fill" GenerateMethods="Both" GenerateShortCommands="true" GeneratorGetMethodName="GetData" GeneratorSourceName="Fill" GetMethodModifier="Public" GetMethodName="GetData" QueryType="Rowset" ScalarCallRetval="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="true" UserGetMethodName="GetData" UserSourceName="Fill">
+                <SelectCommand>
+                  <DbCommand CommandType="Text" ModifiedByUser="false">
+                    <CommandText>SELECT IdCheltuieliContinut, IdCheltuiala, NrCrt, IdProdus, Pret, Cantitate FROM CheltuieliContinut</CommandText>
+                    <Parameters />
+                  </DbCommand>
+                </SelectCommand>
+              </DbSource>
+            </MainSource>
+            <Mappings />
+            <Sources />
+          </TableAdapter>
+          <TableAdapter BaseClass="System.ComponentModel.Component" DataAccessorModifier="AutoLayout, AnsiClass, Class, Public" DataAccessorName="ProduseTableAdapter" GeneratorDataComponentClassName="ProduseTableAdapter" Name="Produse" UserDataComponentName="ProduseTableAdapter">
+            <MainSource>
+              <DbSource ConnectionRef="CheltuieliZilniceConnectionString (Settings)" DbObjectName="Produse" DbObjectType="Table" FillMethodModifier="Public" FillMethodName="Fill" GenerateMethods="Both" GenerateShortCommands="true" GeneratorGetMethodName="GetData" GeneratorSourceName="Fill" GetMethodModifier="Public" GetMethodName="GetData" QueryType="Rowset" ScalarCallRetval="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="true" UserGetMethodName="GetData" UserSourceName="Fill">
+                <SelectCommand>
+                  <DbCommand CommandType="Text" ModifiedByUser="false">
+                    <CommandText>SELECT IdProdus, DenumireProdus, UM, Pret, Splmagine, IdCategorie FROM Produse</CommandText>
+                    <Parameters />
+                  </DbCommand>
+                </SelectCommand>
+              </DbSource>
+            </MainSource>
+            <Mappings />
+            <Sources />
+          </TableAdapter>
+        </Tables>
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="CheltuieliZilniceDataSet" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="True" msprop:Generator_UserDSName="CheltuieliZilniceDataSet" msprop:Generator_DataSetName="CheltuieliZilniceDataSet">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="Categorie" msprop:Generator_RowEvHandlerName="CategorieRowChangeEventHandler" msprop:Generator_RowDeletedName="CategorieRowDeleted" msprop:Generator_RowDeletingName="CategorieRowDeleting" msprop:Generator_RowEvArgName="CategorieRowChangeEvent" msprop:Generator_TablePropName="Categorie" msprop:Generator_RowChangedName="CategorieRowChanged" msprop:Generator_RowChangingName="CategorieRowChanging" msprop:Generator_TableClassName="CategorieDataTable" msprop:Generator_RowClassName="CategorieRow" msprop:Generator_TableVarName="tableCategorie" msprop:Generator_UserTableName="Categorie">
+          <xs:complexType>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="Cheltuieli" msprop:Generator_RowEvHandlerName="CheltuieliRowChangeEventHandler" msprop:Generator_RowDeletedName="CheltuieliRowDeleted" msprop:Generator_RowDeletingName="CheltuieliRowDeleting" msprop:Generator_RowEvArgName="CheltuieliRowChangeEvent" msprop:Generator_TablePropName="Cheltuieli" msprop:Generator_RowChangedName="CheltuieliRowChanged" msprop:Generator_RowChangingName="CheltuieliRowChanging" msprop:Generator_TableClassName="CheltuieliDataTable" msprop:Generator_RowClassName="CheltuieliRow" msprop:Generator_TableVarName="tableCheltuieli" msprop:Generator_UserTableName="Cheltuieli">
+          <xs:complexType>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="CheltuieliContinut" msprop:Generator_RowEvHandlerName="CheltuieliContinutRowChangeEventHandler" msprop:Generator_RowDeletedName="CheltuieliContinutRowDeleted" msprop:Generator_RowDeletingName="CheltuieliContinutRowDeleting" msprop:Generator_RowEvArgName="CheltuieliContinutRowChangeEvent" msprop:Generator_TablePropName="CheltuieliContinut" msprop:Generator_RowChangedName="CheltuieliContinutRowChanged" msprop:Generator_RowChangingName="CheltuieliContinutRowChanging" msprop:Generator_TableClassName="CheltuieliContinutDataTable" msprop:Generator_RowClassName="CheltuieliContinutRow" msprop:Generator_TableVarName="tableCheltuieliContinut" msprop:Generator_UserTableName="CheltuieliContinut">
+          <xs:complexType>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="Produse" msprop:Generator_RowEvHandlerName="ProduseRowChangeEventHandler" msprop:Generator_RowDeletedName="ProduseRowDeleted" msprop:Generator_RowDeletingName="ProduseRowDeleting" msprop:Generator_RowEvArgName="ProduseRowChangeEvent" msprop:Generator_TablePropName="Produse" msprop:Generator_RowChangedName="ProduseRowChanged" msprop:Generator_RowChangingName="ProduseRowChanging" msprop:Generator_TableClassName="ProduseDataTable" msprop:Generator_RowClassName="ProduseRow" msprop:Generator_TableVarName="tableProduse" msprop:Generator_UserTableName="Produse">
+          <xs:complexType>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

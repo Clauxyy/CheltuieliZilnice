@@ -1,11 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿
+using CheltuieliZilnice.CheltuieliZilniceDataSetTableAdapters;
+using System;
 using System.Windows.Forms;
 
 namespace CheltuieliZilnice
@@ -19,7 +14,21 @@ namespace CheltuieliZilnice
 
         private void FormStart_Load(object sender, EventArgs e)
         {
+            CheltuieliZilniceDataSet dataset =
+                new CheltuieliZilniceDataSet();
 
+            CategorieTableAdapter adapter =
+                new CategorieTableAdapter();
+
+            adapter.Fill(dataset.Categorie);
+
+            dataGridViewCategorii.DataSource =
+                dataset.Categorie;
+        }
+
+        private void dataGridView1_CellContentClick(
+            object sender, DataGridViewCellEventArgs e)
+        {
         }
     }
 }
