@@ -36,11 +36,12 @@
             this.btnGoleste = new System.Windows.Forms.Button();
             this.btnSterge = new System.Windows.Forms.Button();
             this.dgvCategorii = new System.Windows.Forms.DataGridView();
+            this.idCategorieDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.DenumireCategorie = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.bsCategorii = new System.Windows.Forms.BindingSource(this.components);
             this.cheltuieliZilniceDataSet = new CheltuieliZilnice.CheltuieliZilniceDataSet();
             this.categorieTableAdapter = new CheltuieliZilnice.CheltuieliZilniceDataSetTableAdapters.CategorieTableAdapter();
-            this.idCategorieDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.DenumireCategorie = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.button1 = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.dgvCategorii)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.bsCategorii)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.cheltuieliZilniceDataSet)).BeginInit();
@@ -90,6 +91,7 @@
             this.btnGoleste.TabIndex = 4;
             this.btnGoleste.Text = "Goleste";
             this.btnGoleste.UseVisualStyleBackColor = true;
+            this.btnGoleste.Click += new System.EventHandler(this.btnGoleste_Click);
             // 
             // btnSterge
             // 
@@ -99,6 +101,7 @@
             this.btnSterge.TabIndex = 5;
             this.btnSterge.Text = "Sterge";
             this.btnSterge.UseVisualStyleBackColor = true;
+            this.btnSterge.Click += new System.EventHandler(this.btnSterge_Click);
             // 
             // dgvCategorii
             // 
@@ -118,20 +121,6 @@
             this.dgvCategorii.TabIndex = 6;
             this.dgvCategorii.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvCategorii_CellClick);
             // 
-            // bsCategorii
-            // 
-            this.bsCategorii.DataMember = "Categorie";
-            this.bsCategorii.DataSource = this.cheltuieliZilniceDataSet;
-            // 
-            // cheltuieliZilniceDataSet
-            // 
-            this.cheltuieliZilniceDataSet.DataSetName = "CheltuieliZilniceDataSet";
-            this.cheltuieliZilniceDataSet.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema;
-            // 
-            // categorieTableAdapter
-            // 
-            this.categorieTableAdapter.ClearBeforeFill = true;
-            // 
             // idCategorieDataGridViewTextBoxColumn
             // 
             this.idCategorieDataGridViewTextBoxColumn.DataPropertyName = "IdCategorie";
@@ -148,11 +137,36 @@
             this.DenumireCategorie.Name = "DenumireCategorie";
             this.DenumireCategorie.Width = 125;
             // 
+            // bsCategorii
+            // 
+            this.bsCategorii.DataMember = "Categorie";
+            this.bsCategorii.DataSource = this.cheltuieliZilniceDataSet;
+            // 
+            // cheltuieliZilniceDataSet
+            // 
+            this.cheltuieliZilniceDataSet.DataSetName = "CheltuieliZilniceDataSet";
+            this.cheltuieliZilniceDataSet.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema;
+            // 
+            // categorieTableAdapter
+            // 
+            this.categorieTableAdapter.ClearBeforeFill = true;
+            // 
+            // button1
+            // 
+            this.button1.Location = new System.Drawing.Point(397, 394);
+            this.button1.Name = "button1";
+            this.button1.Size = new System.Drawing.Size(75, 23);
+            this.button1.TabIndex = 7;
+            this.button1.Text = "Inapoi";
+            this.button1.UseVisualStyleBackColor = true;
+            this.button1.Click += new System.EventHandler(this.btnInapoi_Click);
+            // 
             // FormCategorii
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 450);
+            this.ClientSize = new System.Drawing.Size(507, 450);
+            this.Controls.Add(this.button1);
             this.Controls.Add(this.dgvCategorii);
             this.Controls.Add(this.btnSterge);
             this.Controls.Add(this.btnGoleste);
@@ -185,5 +199,6 @@
         private CheltuieliZilniceDataSetTableAdapters.CategorieTableAdapter categorieTableAdapter;
         private System.Windows.Forms.DataGridViewTextBoxColumn idCategorieDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn DenumireCategorie;
+        private System.Windows.Forms.Button button1;
     }
 }

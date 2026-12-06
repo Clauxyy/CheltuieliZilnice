@@ -211,19 +211,46 @@
     <Compile Include="FormCategorii.Designer.cs">
       <DependentUpon>FormCategorii.cs</DependentUpon>
     </Compile>
+    <Compile Include="FormCheltuieli.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormCheltuieli.Designer.cs">
+      <DependentUpon>FormCheltuieli.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormProduse.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormProduse.Designer.cs">
+      <DependentUpon>FormProduse.cs</DependentUpon>
+    </Compile>
     <Compile Include="FormStart.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="FormStart.Designer.cs">
       <DependentUpon>FormStart.cs</DependentUpon>
     </Compile>
+    <Compile Include="FormVizualizareCheltuieli.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormVizualizareCheltuieli.Designer.cs">
+      <DependentUpon>FormVizualizareCheltuieli.cs</DependentUpon>
+    </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <EmbeddedResource Include="FormCategorii.resx">
       <DependentUpon>FormCategorii.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="FormCheltuieli.resx">
+      <DependentUpon>FormCheltuieli.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormProduse.resx">
+      <DependentUpon>FormProduse.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="FormStart.resx">
       <DependentUpon>FormStart.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormVizualizareCheltuieli.resx">
+      <DependentUpon>FormVizualizareCheltuieli.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>

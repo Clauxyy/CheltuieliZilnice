@@ -125,6 +125,54 @@ namespace CheltuieliZilnice
 
             return true;
         }
+
+        private void btnSterge_Click(object sender, EventArgs e)
+        {
+            if (dgvCategorii.SelectedRows.Count == 0)
+            {
+                MessageBox.Show("Selectati o categorie!");
+                return;
+            }
+
+            DataRowView randSelectat = (DataRowView)bsCategorii.Current;
+            int idCategorie = Convert.ToInt32(randSelectat["IdCategorie"]);
+
+            foreach (DataRow produs in cheltuieliZilniceDataSet.Produse.Rows)
+            {
+                if (Convert.ToInt32(produs["IdCategorie"]) == idCategorie)
+                {
+                    MessageBox.Show("Categoria nu poate fi stearsa deoarece are produse asociate!");
+                    return;
+                }
+            }
+
+            DialogResult raspuns = MessageBox.Show(
+                "Sigur doriti sa stergeti categoria?",
+                "Confirmare stergere",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question);
+
+            if (raspuns == DialogResult.Yes)
+            {
+                categorieTableAdapter.Delete(idCategorie);
+                categorieTableAdapter.Fill(cheltuieliZilniceDataSet.Categorie);
+
+                txtDenumireCategorie.Clear();
+
+                MessageBox.Show("Categoria a fost stearsa!");
+            }
+        }
+
+        private void btnGoleste_Click(object sender, EventArgs e)
+        {
+            txtDenumireCategorie.Clear();
+            dgvCategorii.ClearSelection();
+        }
+
+        private void btnInapoi_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
     }
 
 }
