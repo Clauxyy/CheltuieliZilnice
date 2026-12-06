@@ -49,7 +49,7 @@ namespace CheltuieliZilnice
             // dgvCheltuieli
             // 
             this.dgvCheltuieli.AllowUserToAddRows = false;
-            this.dgvCheltuieli.AutoGenerateColumns = false;
+            this.dgvCheltuieli.AutoGenerateColumns = true;
             this.dgvCheltuieli.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvCheltuieli.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvCheltuieli.DataSource = this.bsCheltuieli;
@@ -85,7 +85,7 @@ namespace CheltuieliZilnice
             // dgvDetalii
             // 
             this.dgvDetalii.AllowUserToAddRows = false;
-            this.dgvDetalii.AutoGenerateColumns = false;
+            this.dgvDetalii.AutoGenerateColumns = true;
             this.dgvDetalii.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvDetalii.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvDetalii.DataSource = this.bsDetalii;
@@ -116,6 +116,7 @@ namespace CheltuieliZilnice
             this.btnReincarca.TabIndex = 5;
             this.btnReincarca.Text = "Reincarca";
             this.btnReincarca.UseVisualStyleBackColor = true;
+            this.btnReincarca.Click += new System.EventHandler(this.btnReincarca_Click);
             // 
             // btnInapoi
             // 
@@ -125,6 +126,7 @@ namespace CheltuieliZilnice
             this.btnInapoi.TabIndex = 6;
             this.btnInapoi.Text = "Inapoi";
             this.btnInapoi.UseVisualStyleBackColor = true;
+            this.btnInapoi.Click += new System.EventHandler(this.btnInapoi_Click);
             // 
             // cheltuieliTableAdapter
             // 

@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Data.OleDb;
 using System.Drawing;
 using System.Linq;
 using System.Text;
@@ -126,6 +127,7 @@ namespace CheltuieliZilnice
             return true;
         }
 
+
         private void btnSterge_Click(object sender, EventArgs e)
         {
             if (dgvCategorii.SelectedRows.Count == 0)
@@ -137,31 +139,34 @@ namespace CheltuieliZilnice
             DataRowView randSelectat = (DataRowView)bsCategorii.Current;
             int idCategorie = Convert.ToInt32(randSelectat["IdCategorie"]);
 
-            foreach (DataRow produs in cheltuieliZilniceDataSet.Produse.Rows)
-            {
-                if (Convert.ToInt32(produs["IdCategorie"]) == idCategorie)
-                {
-                    MessageBox.Show("Categoria nu poate fi stearsa deoarece are produse asociate!");
-                    return;
-                }
-            }
-
             DialogResult raspuns = MessageBox.Show(
-                "Sigur doriti sa stergeti categoria?",
+                "Sigur doriti sa stergeti aceasta categorie?",
                 "Confirmare stergere",
                 MessageBoxButtons.YesNo,
                 MessageBoxIcon.Question);
 
-            if (raspuns == DialogResult.Yes)
+            if (raspuns != DialogResult.Yes)
+                return;
+
+            try
             {
                 categorieTableAdapter.Delete(idCategorie);
                 categorieTableAdapter.Fill(cheltuieliZilniceDataSet.Categorie);
 
                 txtDenumireCategorie.Clear();
 
-                MessageBox.Show("Categoria a fost stearsa!");
+                MessageBox.Show("Categoria a fost stearsa cu succes!");
+            }
+            catch (OleDbException)
+            {
+                MessageBox.Show(
+                    "Categoria nu poate fi stearsa deoarece are produse asociate!",
+                    "Integritate referentiala",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
             }
         }
+
 
         private void btnGoleste_Click(object sender, EventArgs e)
         {

@@ -2,6 +2,7 @@
 using System;
 using System.Data;
 using System.Data.OleDb;
+using System.Globalization;
 using System.Windows.Forms;
 
 namespace CheltuieliZilnice
@@ -17,14 +18,7 @@ namespace CheltuieliZilnice
         public FormCheltuieli()
         {
             InitializeComponent();
-
             InitializeazaTabel();
-
-            btnAdaugaProdus.Click += btnAdaugaProdus_Click;
-            btnStergeProdus.Click += btnStergeProdus_Click;
-            btnSalveaza.Click += btnSalveaza_Click;
-            btnGoleste.Click += btnGoleste_Click;
-            btnInapoi.Click += btnInapoi_Click;
         }
 
         private void InitializeazaTabel()
@@ -78,9 +72,24 @@ namespace CheltuieliZilnice
             }
 
             decimal cantitate;
+            string textCantitate = txtCantitate.Text.Trim();
 
-            if (!decimal.TryParse(txtCantitate.Text.Trim(), out cantitate)
-                || cantitate <= 0)
+            bool cantitateValida =
+                decimal.TryParse(textCantitate,
+                    NumberStyles.Number,
+                    CultureInfo.CurrentCulture,
+                    out cantitate);
+
+            if (!cantitateValida)
+            {
+                cantitateValida =
+                    decimal.TryParse(textCantitate,
+                        NumberStyles.Number,
+                        CultureInfo.InvariantCulture,
+                        out cantitate);
+            }
+
+            if (!cantitateValida || cantitate <= 0)
             {
                 MessageBox.Show("Introduceti o cantitate valida!");
                 return;
@@ -237,7 +246,15 @@ namespace CheltuieliZilnice
                 catch (Exception ex)
                 {
                     if (tranzactie != null)
-                        tranzactie.Rollback();
+                    {
+                        try
+                        {
+                            tranzactie.Rollback();
+                        }
+                        catch
+                        {
+                        }
+                    }
 
                     MessageBox.Show(
                         "Eroare la salvare: " + ex.Message);

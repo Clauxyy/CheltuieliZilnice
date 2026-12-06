@@ -131,6 +131,7 @@
             this.btnCheltuieli.TabIndex = 10;
             this.btnCheltuieli.Text = "Adauga Cheltuiala";
             this.btnCheltuieli.UseVisualStyleBackColor = true;
+            this.btnCheltuieli.Click += new System.EventHandler(this.btnCheltuieli_Click);
             // 
             // btnVizualizare
             // 
@@ -150,6 +151,7 @@
             this.btnDeconectare.TabIndex = 12;
             this.btnDeconectare.Text = "Deconectare";
             this.btnDeconectare.UseVisualStyleBackColor = true;
+            this.btnDeconectare.Click += new System.EventHandler(this.btnDeconectare_Click);
             // 
             // FormStart
             // 

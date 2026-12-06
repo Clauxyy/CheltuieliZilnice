@@ -158,6 +158,7 @@
             this.btnGoleste.TabIndex = 11;
             this.btnGoleste.Text = "Goleste";
             this.btnGoleste.UseVisualStyleBackColor = true;
+            this.btnGoleste.Click += new System.EventHandler(this.btnGoleste_Click);
             // 
             // btnSterge
             // 
@@ -167,6 +168,7 @@
             this.btnSterge.TabIndex = 12;
             this.btnSterge.Text = "Sterge";
             this.btnSterge.UseVisualStyleBackColor = true;
+            this.btnSterge.Click += new System.EventHandler(this.btnSterge_Click);
             // 
             // btnModifica
             // 
@@ -176,6 +178,7 @@
             this.btnModifica.TabIndex = 13;
             this.btnModifica.Text = "Modifica";
             this.btnModifica.UseVisualStyleBackColor = true;
+            this.btnModifica.Click += new System.EventHandler(this.btnModifica_Click);
             // 
             // btnAdauga
             // 
@@ -185,6 +188,7 @@
             this.btnAdauga.TabIndex = 14;
             this.btnAdauga.Text = "Adauga";
             this.btnAdauga.UseVisualStyleBackColor = true;
+            this.btnAdauga.Click += new System.EventHandler(this.btnAdauga_Click);
             // 
             // picImagine
             // 
@@ -203,6 +207,7 @@
             this.btnInapoi.TabIndex = 16;
             this.btnInapoi.Text = "Inapoi";
             this.btnInapoi.UseVisualStyleBackColor = true;
+            this.btnInapoi.Click += new System.EventHandler(this.btnGoleste_Click);
             // 
             // dgvProduse
             // 

@@ -31,6 +31,8 @@
             this.components = new System.ComponentModel.Container();
             this.dtpData = new System.Windows.Forms.DateTimePicker();
             this.cmbProdus = new System.Windows.Forms.ComboBox();
+            this.bsProduse = new System.Windows.Forms.BindingSource(this.components);
+            this.cheltuieliZilniceDataSet = new CheltuieliZilnice.CheltuieliZilniceDataSet();
             this.txtCantitate = new System.Windows.Forms.TextBox();
             this.btnAdaugaProdus = new System.Windows.Forms.Button();
             this.btnInapoi = new System.Windows.Forms.Button();
@@ -39,12 +41,10 @@
             this.btnStergeProdus = new System.Windows.Forms.Button();
             this.dgvProduseCheltuiala = new System.Windows.Forms.DataGridView();
             this.lblTotal = new System.Windows.Forms.Label();
-            this.bsProduse = new System.Windows.Forms.BindingSource(this.components);
-            this.cheltuieliZilniceDataSet = new CheltuieliZilnice.CheltuieliZilniceDataSet();
             this.produseTableAdapter = new CheltuieliZilnice.CheltuieliZilniceDataSetTableAdapters.ProduseTableAdapter();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvProduseCheltuiala)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.bsProduse)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.cheltuieliZilniceDataSet)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvProduseCheltuiala)).BeginInit();
             this.SuspendLayout();
             // 
             // dtpData
@@ -63,6 +63,16 @@
             this.cmbProdus.Size = new System.Drawing.Size(121, 24);
             this.cmbProdus.TabIndex = 1;
             // 
+            // bsProduse
+            // 
+            this.bsProduse.DataMember = "Produse";
+            this.bsProduse.DataSource = this.cheltuieliZilniceDataSet;
+            // 
+            // cheltuieliZilniceDataSet
+            // 
+            this.cheltuieliZilniceDataSet.DataSetName = "CheltuieliZilniceDataSet";
+            this.cheltuieliZilniceDataSet.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema;
+            // 
             // txtCantitate
             // 
             this.txtCantitate.Location = new System.Drawing.Point(338, 42);
@@ -78,6 +88,7 @@
             this.btnAdaugaProdus.TabIndex = 3;
             this.btnAdaugaProdus.Text = "Adauga Produs";
             this.btnAdaugaProdus.UseVisualStyleBackColor = true;
+            this.btnAdaugaProdus.Click += new System.EventHandler(this.btnAdaugaProdus_Click);
             // 
             // btnInapoi
             // 
@@ -87,6 +98,7 @@
             this.btnInapoi.TabIndex = 4;
             this.btnInapoi.Text = "Inapoi";
             this.btnInapoi.UseVisualStyleBackColor = true;
+            this.btnInapoi.Click += new System.EventHandler(this.btnInapoi_Click);
             // 
             // btnGoleste
             // 
@@ -96,6 +108,7 @@
             this.btnGoleste.TabIndex = 5;
             this.btnGoleste.Text = "Goleste";
             this.btnGoleste.UseVisualStyleBackColor = true;
+            this.btnGoleste.Click += new System.EventHandler(this.btnGoleste_Click);
             // 
             // btnSalveaza
             // 
@@ -105,6 +118,7 @@
             this.btnSalveaza.TabIndex = 6;
             this.btnSalveaza.Text = "Salveaza";
             this.btnSalveaza.UseVisualStyleBackColor = true;
+            this.btnSalveaza.Click += new System.EventHandler(this.btnSalveaza_Click);
             // 
             // btnStergeProdus
             // 
@@ -114,6 +128,7 @@
             this.btnStergeProdus.TabIndex = 7;
             this.btnStergeProdus.Text = "Sterge";
             this.btnStergeProdus.UseVisualStyleBackColor = true;
+            this.btnStergeProdus.Click += new System.EventHandler(this.btnStergeProdus_Click);
             // 
             // dgvProduseCheltuiala
             // 
@@ -133,17 +148,6 @@
             this.lblTotal.Size = new System.Drawing.Size(68, 16);
             this.lblTotal.TabIndex = 9;
             this.lblTotal.Text = "Total: 0 lei";
-            
-            // 
-            // bsProduse
-            // 
-            this.bsProduse.DataMember = "Produse";
-            this.bsProduse.DataSource = this.cheltuieliZilniceDataSet;
-            // 
-            // cheltuieliZilniceDataSet
-            // 
-            this.cheltuieliZilniceDataSet.DataSetName = "CheltuieliZilniceDataSet";
-            this.cheltuieliZilniceDataSet.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema;
             // 
             // produseTableAdapter
             // 
@@ -167,9 +171,9 @@
             this.Name = "FormCheltuieli";
             this.Text = "FormCheltuieli";
             this.Load += new System.EventHandler(this.FormCheltuieli_Load);
-            ((System.ComponentModel.ISupportInitialize)(this.dgvProduseCheltuiala)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.bsProduse)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.cheltuieliZilniceDataSet)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvProduseCheltuiala)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
