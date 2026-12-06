@@ -27,9 +27,18 @@ namespace CheltuieliZilnice
             categorieTableAdapter.Fill(cheltuieliZilniceDataSet.Categorie);
             produseTableAdapter.Fill(cheltuieliZilniceDataSet.Produse);
 
+            dgvProduse.AutoGenerateColumns = true;
+            dgvProduse.DataSource = cheltuieliZilniceDataSet.Produse;
+
             cmbCategorie.DataSource = cheltuieliZilniceDataSet.Categorie;
             cmbCategorie.DisplayMember = "DenumireCategorie";
             cmbCategorie.ValueMember = "IdCategorie";
+
+            if (dgvProduse.Columns.Contains("Splmagine"))
+                dgvProduse.Columns["Splmagine"].Visible = false;
+
+            if (dgvProduse.Columns.Contains("IdProdus"))
+                dgvProduse.Columns["IdProdus"].Visible = false;
         }
 
         private bool VerificaProdus()
@@ -64,7 +73,7 @@ namespace CheltuieliZilnice
                 using (OleDbConnection conn = new OleDbConnection(conexiune))
                 {
                     string sql = "INSERT INTO Produse " +
-                        "(DenumireProdus, UM, Pret, SpImagine, IdCategorie) " +
+                        "(DenumireProdus, UM, Pret, Splmagine, IdCategorie) " +
                         "VALUES (?, ?, ?, ?, ?)";
 
                     using (OleDbCommand cmd = new OleDbCommand(sql, conn))
@@ -110,7 +119,7 @@ namespace CheltuieliZilnice
                 using (OleDbConnection conn = new OleDbConnection(conexiune))
                 {
                     string sql = "UPDATE Produse SET DenumireProdus=?, UM=?, " +
-                        "Pret=?, SpImagine=?, IdCategorie=? WHERE IdProdus=?";
+                        "Pret=?, Splmagine=?, IdCategorie=? WHERE IdProdus=?";
 
                     using (OleDbCommand cmd = new OleDbCommand(sql, conn))
                     {
@@ -208,7 +217,7 @@ namespace CheltuieliZilnice
             txtDenumire.Text = Convert.ToString(rand.Cells["DenumireProdus"].Value);
             txtUM.Text = Convert.ToString(rand.Cells["UM"].Value);
             txtPret.Text = Convert.ToString(rand.Cells["Pret"].Value);
-            txtImagine.Text = Convert.ToString(rand.Cells["SpImagine"].Value);
+            txtImagine.Text = Convert.ToString(rand.Cells["Splmagine"].Value);
 
             cmbCategorie.SelectedValue = rand.Cells["IdCategorie"].Value;
 

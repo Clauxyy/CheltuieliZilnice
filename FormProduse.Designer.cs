@@ -207,7 +207,7 @@
             this.btnInapoi.TabIndex = 16;
             this.btnInapoi.Text = "Inapoi";
             this.btnInapoi.UseVisualStyleBackColor = true;
-            this.btnInapoi.Click += new System.EventHandler(this.btnGoleste_Click);
+            this.btnInapoi.Click += new System.EventHandler(this.btnInapoi_Click);
             // 
             // dgvProduse
             // 
@@ -217,6 +217,7 @@
             this.dgvProduse.Location = new System.Drawing.Point(89, 186);
             this.dgvProduse.MultiSelect = false;
             this.dgvProduse.Name = "dgvProduse";
+            this.dgvProduse.ReadOnly = true;
             this.dgvProduse.RowHeadersWidth = 51;
             this.dgvProduse.RowTemplate.Height = 24;
             this.dgvProduse.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
